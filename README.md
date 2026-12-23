@@ -26,8 +26,8 @@ npx skills add Seungjun-bob/ui-base
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@0.1.0/dist/ui.css">
-<script src="https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@0.1.0/dist/ui.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@0.1.1/dist/ui.css">
+<script src="https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@0.1.1/dist/ui.js" defer></script>
 
 <body class="u">
   <button class="u-btn" type="button">예약하기</button>

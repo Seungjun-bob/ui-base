@@ -101,14 +101,14 @@ components:
 
 - 글씨 크기는 본문(`--u-text`), 작은 글씨(`--u-text-sm`), 제목(`h1`, `h2`, `h3`)만 쓴다. 12px보다 작게 쓰지 않는다.
 - 굵기는 400, 600, 700. 한 화면에서 굵은 글자가 절반을 넘으면 아무것도 안 보인다.
-- 낱말 가운데서 줄이 바뀌지 않게 한다(`word-break: keep-all`).
+- 낱말 가운데서 줄이 안 바뀌게 되어 있다. 줄바꿈 규칙을 따로 적지 않는다.
 - 목록, 표, 합계의 숫자는 폭이 이미 맞춰져 있다. 따로 적지 않는다.
 
 ## Layout
 
 버튼과 입력칸 높이는 웹 38px, 폰 너비 48px.
 
-- 모바일 화면은 `<div class="u-screen">` 안에 `u-top-bar`, `u-body`, `u-foot` 순서로 놓는다. 덩어리는 `u-body` 안에 `<section>`으로 나누고, 큰 버튼은 `u-foot`에 두면 아래에 붙는다. 폭과 간격은 맞춰져 있다.
+- 모바일 화면은 `<div class="u-screen">` 안에 `u-top-bar`, `u-body`, `u-foot` 순서로 놓는다. 덩어리는 `u-body` 안에 `<section>`으로 나누고, 큰 버튼은 `u-foot`에 두면 아래에 붙는다. 폭과 간격, `body` 여백, `[hidden]`은 이미 맞춰져 있으니 다시 적지 않는다.
 - 웹 화면은 `<div class="u-screen">` 안에 `u-header`와 `<main class="u-main">`. 옆 메뉴가 있으면 `u-split`.
 - 옆으로 나란히 `u-line`, 반씩 `u-pair`, 양 끝으로 `u-head`, 위아래로 `u-stack`, 꽉 차게 `u-full`.
 - 간격은 4, 8, 12, 16, 20, 24, 32만 쓴다. 가까운 것끼리 8, 덩어리 사이 16이나 24.
@@ -160,12 +160,12 @@ components:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@0.1.0/dist/ui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@0.1.1/dist/ui.css">
 <style>
 :root { --u-main: #111111; --u-on-main: #ffffff; --u-soft: #ececec; --u-on-soft: #111111; --u-font: "Pretendard Variable",Pretendard,sans-serif; --u-radius: 12px; --u-shadow: 0 1px 3px rgba(0,0,0,.14); --u-fast: 120ms; --u-mid: 200ms; --u-slow: 300ms; --u-ease: cubic-bezier(.2,0,0,1); --u-height: 38px; --u-text: 14px; --u-text-sm: 13px }
 @media (max-width: 600px) { :root { --u-height: 48px; --u-text: 16px; --u-text-sm: 14px } }
 </style>
-<script src="https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@0.1.0/dist/ui.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@0.1.1/dist/ui.js" defer></script>
 </head>
 <body class="u">
 

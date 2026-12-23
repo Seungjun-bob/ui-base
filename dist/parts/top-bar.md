@@ -10,6 +10,7 @@ since: 0.1.0
 
 ## 쓸 때
 
+- 뒤로 버튼이나 오른쪽 버튼이 없으면 빼도 된다. 이름은 가운데에 그대로 있다.
 - 안쪽 화면은 가운데 이름, 첫 화면은 왼쪽 큰 이름(`u-top-bar--home`).
 
 ## 쓰지 않을 때
@@ -39,7 +40,9 @@ since: 0.1.0
 
 ```css
 .u-top-bar{display:grid;grid-template-columns:max(44px,var(--u-height) - 4px) 1fr max(44px,var(--u-height) - 4px);align-items:center;width:100%;min-height:calc(var(--u-height) + 8px);padding:0 6px;background:#fff}
-.u-top-bar strong{text-align:center;font-size:calc(var(--u-text) + 1px)}
+.u-top-bar>strong+*{grid-column:3}
+.u-top-bar strong{grid-column:2;text-align:center;font-size:calc(var(--u-text) + 1px)}
 .u-top-bar--home{grid-template-columns:1fr max(44px,var(--u-height) - 4px);padding:0 10px 0 20px}
-.u-top-bar--home strong{text-align:left;font-size:calc(var(--u-text) + 7px);letter-spacing:-.02em}
+.u-top-bar--home>strong+*{grid-column:2}
+.u-top-bar--home strong{grid-column:1;text-align:left;font-size:calc(var(--u-text) + 7px);letter-spacing:-.02em}
 ```

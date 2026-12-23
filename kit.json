@@ -1,6 +1,6 @@
 {
   "name": "ui-base",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repo": "https://github.com/Seungjun-bob/ui-base",
   "home": "https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@{version}/dist",
   "groups": [

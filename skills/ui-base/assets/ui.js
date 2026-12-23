@@ -1,4 +1,4 @@
-/* ui-base 0.1.0 */
+/* ui-base 0.1.1 */
 /* 컴포넌트의 동작. class="u" 안에서만 움직인다. 나중에 넣은 HTML에는 UI.init(그 요소)를 한 번 부른다 */
 const UI = (() => {
   const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];

@@ -65,9 +65,9 @@ since: 0.1.0
 .u-calendar>div{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;font-size:var(--u-text-sm)}
 .u-calendar>div>i{font-style:normal;color:var(--u-gray);line-height:26px}
 .u-calendar>div>i:first-child,.u-calendar .u-calendar__sun{color:var(--u-danger)}
-.u-calendar>div button{width:34px;height:34px;padding:0;border:0;background:none;border-radius:min(var(--u-radius),50%)}
+.u-calendar>div button{width:min(100%,var(--u-height) - 4px);height:calc(var(--u-height) - 4px);padding:0;border:0;background:none;border-radius:min(var(--u-radius),50%)}
 .u-calendar .u-calendar__now{text-decoration:underline;text-underline-offset:4px;font-weight:700}
-.u-calendar>div button:disabled{color:#767676;text-decoration:line-through;cursor:not-allowed}
+.u-calendar>div button:disabled{color:#a8a8a8;cursor:not-allowed}
 .u-calendar [aria-pressed]{background:var(--u-main);color:var(--u-on-main);font-weight:700}
 ```
 

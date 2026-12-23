@@ -4,7 +4,7 @@ section: Layout
 order: 4
 ---
 
-- 모바일 화면은 `<div class="u-screen">` 안에 `u-top-bar`, `u-body`, `u-foot` 순서로 놓는다. 덩어리는 `u-body` 안에 `<section>`으로 나누고, 큰 버튼은 `u-foot`에 두면 아래에 붙는다. 폭과 간격은 맞춰져 있다.
+- 모바일 화면은 `<div class="u-screen">` 안에 `u-top-bar`, `u-body`, `u-foot` 순서로 놓는다. 덩어리는 `u-body` 안에 `<section>`으로 나누고, 큰 버튼은 `u-foot`에 두면 아래에 붙는다. 폭과 간격, `body` 여백, `[hidden]`은 이미 맞춰져 있으니 다시 적지 않는다.
 - 웹 화면은 `<div class="u-screen">` 안에 `u-header`와 `<main class="u-main">`. 옆 메뉴가 있으면 `u-split`.
 - 옆으로 나란히 `u-line`, 반씩 `u-pair`, 양 끝으로 `u-head`, 위아래로 `u-stack`, 꽉 차게 `u-full`.
 - 간격은 4, 8, 12, 16, 20, 24, 32만 쓴다. 가까운 것끼리 8, 덩어리 사이 16이나 24.

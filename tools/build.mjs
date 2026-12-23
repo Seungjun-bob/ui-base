@@ -55,6 +55,8 @@ const fill = { '<!--FONTS-->': `<link rel="preconnect" href="https://cdn.jsdeliv
 let page = src('site/page.html'); for (const [a, b] of Object.entries(fill)) { if (!page.includes(a)) throw new Error('site/page.html 에 자리가 없습니다: ' + a); page = page.replaceAll(a, () => b) } put('index.html', page);
 const kb = f => Math.round(fs.statSync(path.join(out, f)).size / 1024) + 'KB';
 console.log(`컴포넌트 ${n[0]}(웹 ${n[1]}, 모바일 ${n[2]}), 모션 ${n[3]}, 화면 ${D.screens.length} | index.html ${kb('index.html')}, ui.css ${kb('ui.css')}, ui.js ${kb('ui.js')}, llms.txt ${kb('llms.txt')}, llms-full.txt ${kb('llms-full.txt')}, DESIGN.md ${kb('DESIGN.md')}`);
+/* README 에 적은 주소의 판 번호 */
+const readme = src('README.md'), fresh = readme.replace(new RegExp(`${name}@\\d+\\.\\d+\\.\\d+`, 'g'), `${name}@${version}`); if (fresh !== readme) fs.writeFileSync(path.join(ROOT, 'README.md'), fresh);
 /* 무거워지면 여기서 멈춘다. 압축한 크기(KB). 늘려야 하면 까닭을 CHANGES.md 에 적는다 */
 import { gzipSync } from 'node:zlib';
 const gz = t => gzipSync(t).length / 1024, LIMIT = [['ui.css + ui.js', gz(uiCss) + gz(uiJs), 15], ['보는 페이지', gz(page), 75], ['프롬프트(천 자)', Math.max(...['web', 'app'].map(o => K.forAI(S, o).length)) / 1000, 22]];
