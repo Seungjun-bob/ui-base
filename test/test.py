@@ -2,7 +2,7 @@
 python3 test/test.py            전부(동시에)
 python3 test/test.py 이름 ...    views picks menu press pressapp motion paste contrast phone 가운데
 처음 한 번: pip install playwright && playwright install chromium webkit"""
-import asyncio, sys, time
+import asyncio, re, sys, time
 from pathlib import Path
 from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parent.parent; URL = 'file://' + str(ROOT / 'dist/index.html'); FAIL = []
@@ -118,8 +118,10 @@ async def press(b, w):
     await V('#toast [data-toast]').last.click(); await W(300); o = await V('.u-toast-pop').count(); await W(3100); ok('토스트 떴다 사라짐', o == 1 and await V('.u-toast-pop').count() == 0)
     s = V('#stepper .u-stepper').nth(0); [await s.locator('button').nth(0).click() for _ in range(2)]; ok('스테퍼 끝에서 꺼짐', await s.locator('output').inner_text() == '0' and await s.locator('button').nth(0).is_disabled()); await s.locator('button').nth(1).click(); ok('스테퍼 더하기', await s.locator('output').inner_text() == '1' and not await s.locator('button').nth(0).is_disabled())
     c = await q('(()=>{const c=document.createElement("div");c.className="u-calendar";c.dataset.day="2027-03-10";c.dataset.min="2027-03-05";c.dataset.max="2027-03-20";document.querySelector("#stepper .u").append(c);UI.init(c.parentNode);const n=[...c.querySelectorAll("div>button")].filter(b=>!b.disabled).map(b=>+b.textContent);c.remove();return [n[0],n.at(-1)]})()'); ok('달력에서 고를 수 있는 날', c == [5, 20], c)
-    for l, t in (('shop', '주문 내역'), ('read', '글 목록'), ('money', '거래 내역')): await pick(p, 'look', l); await W(80); ok(f'느낌마다 미리보기 {l}', t in await V('#shots').inner_text())
-    await pick(p, 'corner', 'c8'); await W(80); ok('하나 고쳐도 미리보기 그대로', '거래 내역' in await V('#shots').inner_text()); await V('[data-sk]').click(); ok('명령 복사', (await q('window.__c')).startswith('npx skills add ')); await V('[data-start]').click(); ok('시작 화면 복사', '/ui.js"' in await q('window.__c'))
+    seen = []
+    for l in ('shop', 'read', 'club', 'money'): await pick(p, 'look', l); await W(80); seen.append(await q('(()=>{const c=getComputedStyle(document.querySelector("#button .u-btn"));return [c.backgroundColor,c.borderRadius,c.fontFamily].join()})()'))
+    ok('느낌마다 버튼이 다름', len(set(seen)) == 4, seen)
+    await pick(p, 'corner', 'c0'); await W(80); ok('하나 고치면 느낌 표시가 풀림', await q('!document.querySelector("[name=p-look]:checked")')); await V('[data-sk]').click(); ok('명령 복사', (await q('window.__c')).startswith('npx skills add ')); await V('[data-start]').click(); ok('시작 화면 복사', '/ui.js"' in await q('window.__c'))
     await V('#notice [data-dismiss]').click(); ok('알림 닫기', not await V('#notice .u-notice--done').is_visible())
     await V('[data-about=button]').click(); ok('쓰는 법 펼치기', await V('#ab-button').is_visible()); await V('#ab-button a').first.click(); await W(100); ok('쓰는 법의 링크', await q('document.querySelector("#side [aria-current]").hash') == '#list')
     await V('#take').click(); ok('프롬프트 복사', '<!-- 스테퍼' in await q('window.__c')); await V('#more').click(); await V('#panel [data-file="DESIGN.md"]').click(); ok('자세히에서 DESIGN.md 복사', (await q('window.__c')).startswith('---\nversion: alpha'))
@@ -155,7 +157,8 @@ async def paste(b, w):
         for k in range(0, len(ids), 8): await asyncio.gather(*[part(i) for i in ids[k:k + 8]])
         ok(f'하나씩 붙여도 똑같음 {on} {len(ids)}개({min(size) // 1000}~{max(size) // 1000}천 자)', not bad, bad[:4]); await p.context.close()
     async def whole():
-        p = await new(b); css, js, body = [await p.evaluate(x) for x in ('KIT(D).uiCss(D.theme.default,"web")', 'KIT(D).uiJs("web")', 'D.screens.find(s=>s.id=="web-search").ex[0].h+D.parts.map(p=>KIT(D).html(p,"web")).join("")')]
+        p = await new(b); css, js, body = [await p.evaluate(x) for x in ('KIT(D).uiCss(D.theme.default,"web")', 'KIT(D).uiJs("web")', 'D.parts.map(p=>KIT(D).html(p,"web")).join("")')]
+        body = re.search(r'```html[^\n]*\n(.*?)\n```', (ROOT / 'screens/web-search.md').read_text(), re.S)[1] + body
         q = await blank(f'<style>{css}</style><div class="u">{body}</div><script>{js}</script>'); a = q.locator('.u-anchor--pick .u-input--picker').first; await a.click(); await q.locator('.u-anchor--pick .u-menu button').nth(2).click(); await q.locator('[data-open=d-drawer]').click(); await q.wait_for_timeout(400); ok('ui.css, ui.js 만으로 셀렉트와 드로어', await a.inner_text() == '최세아' and await q.locator('dialog[open]').count() == 1 and not q.err, q.err)
         t = await p.evaluate('KIT(D).forAI(D.theme.default,"web")'); ok(f'AI에게 줄 글 {len(t) // 1000}천 자', '{{' not in t and 'undefined' not in t and '/ui.css' in t and len(t) < 22000); await q.set_viewport_size({'width': 390, 'height': 800}); await q.wait_for_timeout(200); ok('폰 너비에서 모바일 크기', await q.evaluate('document.querySelector(".u-btn:not(.u-btn--sm)").offsetHeight') == 48)
     async def mot():

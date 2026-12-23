@@ -3,7 +3,7 @@
 AI한테 화면을 시킬 때마다 버튼이랑 색이 바뀌는 게 싫어서 만든 디자인 틀입니다.
 느낌과 색을 한 번 골라 두면 다음에 시켜도 같은 모양으로 나옵니다.
 
-[![업무 도구 느낌을 고른 웹 화면](docs/web.png)](https://seisalab.com/ui/)
+[![버튼과 인풋 견본, 오른쪽에서 느낌과 색을 고른다](docs/web.png)](https://seisalab.com/ui/)
 
 [seisalab.com/ui](https://seisalab.com/ui/)에서 고르고 "프롬프트 복사"를 눌러 ChatGPT나 Claude에 붙여 넣으면 됩니다.
 

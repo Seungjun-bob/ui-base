@@ -49,7 +49,7 @@ ${list.replaceAll(home ? `(${home}/` : '(parts/', home ? '(references/' : '(refe
 const sk = `../skills/${name}`; fs.rmSync(path.join(out, sk), { recursive: true, force: true }); put(`${sk}/SKILL.md`, skill); put(`${sk}/assets/ui.css`, uiCss); put(`${sk}/assets/ui.js`, uiJs); put(`${sk}/scripts/check.mjs`, check); put(`${sk}/references/DESIGN.md`, K.design(S, 'web'));
 for (const d of ['parts', 'motions', 'screens']) for (const f of fs.readdirSync(path.join(out, d))) put(`${sk}/references/${d}/${f}`, fs.readFileSync(path.join(out, d, f), 'utf8'));
 /* 보는 페이지: 파일 하나 */
-const { iconCss: _, ...data } = D, safe = t => t.replace(/<\/(script|style)/gi, '<\\/$1');
+const { iconCss: _, screens: __, ...data } = D, safe = t => t.replace(/<\/(script|style)/gi, '<\\/$1');
 const n = [D.parts.length, D.parts.filter(p => p.on !== 'app').length, D.parts.filter(p => p.on !== 'web').length, D.motions.length];
 const fill = { '<!--FONTS-->': `<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>`, '/*UI*/': `${D.baseCss}\n${Object.keys(D.icons).map(D.iconCss).join('\n')}\n${D.parts.map(p => p.css).join('\n')}`, '/*MO*/': D.motions.map(m => m.css).join('\n'), '/*SITE*/': src('site/page.css'), '/*UIJS*/': safe(uiJs), '/*DATA*/': safe(JSON.stringify(data)).replace(/<!--/g, '<\\!--'), '/*MOJS*/': D.motions.filter(m => m.js).map(m => `${JSON.stringify(m.id)}:${m.js}`).join(',\n'), '/*SHARED*/': safe(src('site/shared.js')), '/*PAGE*/': safe(src('site/page.js')), '{{repo}}': D.kit.repo, '{{all}}': n[0], '{{iconSrc}}': iconCss.toString() };
 let page = src('site/page.html'); for (const [a, b] of Object.entries(fill)) { if (!page.includes(a)) throw new Error('site/page.html 에 자리가 없습니다: ' + a); page = page.replaceAll(a, () => b) } put('index.html', page);
