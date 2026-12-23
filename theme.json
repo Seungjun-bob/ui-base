@@ -1,0 +1,151 @@
+{
+  "default": {
+    "color": "ink",
+    "font": "pre",
+    "corner": "c12",
+    "shadow": "thin",
+    "size": "m",
+    "sizeApp": "m",
+    "motion": "calm",
+    "sub": "line",
+    "input": "line",
+    "tab": "line",
+    "card": "line",
+    "list": "line"
+  },
+  "looks": [
+    { "id": "shop", "name": "쇼핑몰", "set": { "color": "ink", "font": "pre", "corner": "c4", "shadow": "no", "size": "s", "sizeApp": "m", "motion": "calm", "sub": "line", "input": "line", "tab": "line", "card": "line", "list": "none" } },
+    { "id": "book", "name": "예약", "set": { "color": "orange", "font": "pre", "corner": "c12", "shadow": "thin", "size": "m", "sizeApp": "m", "motion": "calm", "sub": "line", "input": "line", "tab": "line", "card": "line", "list": "line" } },
+    { "id": "money", "name": "금융", "set": { "color": "blue", "font": "pre", "corner": "c12", "shadow": "mid", "size": "l", "sizeApp": "l", "motion": "calm", "sub": "soft", "input": "fill", "tab": "line", "card": "gray", "list": "none" } },
+    { "id": "club", "name": "모임", "set": { "color": "green", "font": "pre", "corner": "c99", "shadow": "mid", "size": "m", "sizeApp": "m", "motion": "spring", "sub": "gray", "input": "fill", "tab": "pill", "card": "gray", "list": "line" } },
+    { "id": "work", "name": "업무 도구", "set": { "color": "navy", "font": "noto", "corner": "c8", "shadow": "mid", "size": "s", "sizeApp": "s", "motion": "calm", "sub": "line", "input": "line", "tab": "line", "card": "line", "list": "line" } },
+    { "id": "read", "name": "글", "set": { "color": "ink", "font": "gowun", "corner": "c0", "shadow": "thin", "size": "l", "sizeApp": "m", "motion": "none", "sub": "line", "input": "under", "tab": "line", "card": "line", "list": "line" } }
+  ],
+  "choices": [
+    {
+      "id": "color",
+      "name": "색",
+      "options": [
+        { "id": "ink", "name": "검정", "vars": { "main": "#111111", "on-main": "#ffffff", "soft": "#ececec", "on-soft": "#111111" } },
+        { "id": "blue", "name": "파랑", "vars": { "main": "#3182f6", "on-main": "#ffffff", "soft": "#e8f3ff", "on-soft": "#1b64da" } },
+        { "id": "navy", "name": "남색", "vars": { "main": "#1d3b72", "on-main": "#ffffff", "soft": "#e6ebf4", "on-soft": "#1d3b72" } },
+        { "id": "teal", "name": "청록", "vars": { "main": "#0b6b73", "on-main": "#ffffff", "soft": "#e0f0f1", "on-soft": "#0a5860" } },
+        { "id": "green", "name": "초록", "vars": { "main": "#12784a", "on-main": "#ffffff", "soft": "#e3f3ea", "on-soft": "#0e6039" } },
+        { "id": "orange", "name": "주황", "vars": { "main": "#d9480f", "on-main": "#ffffff", "soft": "#fdebe2", "on-soft": "#b23a0a" } },
+        { "id": "pink", "name": "분홍", "vars": { "main": "#d1365f", "on-main": "#ffffff", "soft": "#fbe8ed", "on-soft": "#b02a4e" } },
+        { "id": "yellow", "name": "노랑", "vars": { "main": "#ffd43b", "on-main": "#111111", "soft": "#fff6d1", "on-soft": "#5c4700" } }
+      ]
+    },
+    {
+      "id": "font",
+      "name": "글꼴",
+      "options": [
+        { "id": "pre", "name": "Pretendard", "vars": { "font": "\"Pretendard Variable\",Pretendard,sans-serif" }, "link": "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" },
+        { "id": "sys", "name": "기기 기본", "vars": { "font": "system-ui,-apple-system,\"Apple SD Gothic Neo\",Roboto,sans-serif" } },
+        { "id": "noto", "name": "본고딕", "vars": { "font": "\"Noto Sans KR\",sans-serif" }, "link": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..700&display=swap" },
+        { "id": "plex", "name": "IBM Plex", "vars": { "font": "\"IBM Plex Sans KR\",sans-serif" }, "link": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" },
+        { "id": "nanum", "name": "나눔고딕", "vars": { "font": "\"Nanum Gothic\",sans-serif" }, "link": "https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&display=swap" },
+        { "id": "gowun", "name": "고운바탕", "vars": { "font": "\"Gowun Batang\",serif" }, "link": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" }
+      ]
+    },
+    {
+      "id": "corner",
+      "name": "라운딩",
+      "options": [
+        { "id": "c0", "name": "0", "vars": { "radius": "0px" } },
+        { "id": "c4", "name": "4", "vars": { "radius": "4px" } },
+        { "id": "c8", "name": "8", "vars": { "radius": "8px" } },
+        { "id": "c12", "name": "12", "vars": { "radius": "12px" } },
+        { "id": "c16", "name": "16", "vars": { "radius": "16px" } },
+        { "id": "c99", "name": "최대", "vars": { "radius": "99px" } }
+      ]
+    },
+    {
+      "id": "shadow",
+      "name": "그림자",
+      "options": [
+        { "id": "no", "name": "없음", "vars": { "shadow": "0 0 #0000" } },
+        { "id": "thin", "name": "얇게", "vars": { "shadow": "0 1px 3px rgba(0,0,0,.14)" } },
+        { "id": "mid", "name": "보통", "vars": { "shadow": "0 4px 14px rgba(0,0,0,.12)" } },
+        { "id": "deep", "name": "깊게", "vars": { "shadow": "0 14px 36px rgba(0,0,0,.2)" } }
+      ]
+    },
+    {
+      "id": "size",
+      "name": "웹 크기",
+      "options": [
+        { "id": "s", "name": "작게", "vars": { "height": "34px", "text": "14px", "text-sm": "13px" } },
+        { "id": "m", "name": "보통", "vars": { "height": "38px", "text": "14px", "text-sm": "13px" } },
+        { "id": "l", "name": "크게", "vars": { "height": "44px", "text": "15px", "text-sm": "13px" } }
+      ]
+    },
+    {
+      "id": "sizeApp",
+      "name": "모바일 크기",
+      "options": [
+        { "id": "s", "name": "작게", "vars": { "height": "44px", "text": "16px", "text-sm": "14px" } },
+        { "id": "m", "name": "보통", "vars": { "height": "48px", "text": "16px", "text-sm": "14px" } },
+        { "id": "l", "name": "크게", "vars": { "height": "56px", "text": "17px", "text-sm": "14px" } }
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "모션",
+      "options": [
+        { "id": "none", "name": "없음", "vars": { "fast": "0ms", "mid": "0ms", "slow": "0ms", "ease": "cubic-bezier(.2,0,0,1)" } },
+        { "id": "calm", "name": "차분하게", "vars": { "fast": "120ms", "mid": "200ms", "slow": "300ms", "ease": "cubic-bezier(.2,0,0,1)" } },
+        { "id": "spring", "name": "통통", "vars": { "fast": "200ms", "mid": "380ms", "slow": "520ms", "ease": "linear(0,.052,.178,.343,.517,.681,.821,.933,1.014,1.067,1.096,1.107,1.103,1.091,1.074,1.055,1.037,1.022,1.009,1,.994,.99,.989,.989,.99,.992,1)" } }
+      ]
+    },
+    {
+      "id": "sub",
+      "name": "보조 버튼",
+      "attr": "data-sub",
+      "options": [
+        { "id": "line", "name": "테두리" },
+        { "id": "gray", "name": "회색" },
+        { "id": "soft", "name": "연한 색" }
+      ]
+    },
+    {
+      "id": "input",
+      "name": "입력칸",
+      "attr": "data-input",
+      "options": [
+        { "id": "line", "name": "테두리" },
+        { "id": "fill", "name": "회색" },
+        { "id": "under", "name": "밑줄" }
+      ]
+    },
+    {
+      "id": "tab",
+      "name": "탭",
+      "attr": "data-tab",
+      "options": [
+        { "id": "line", "name": "밑줄" },
+        { "id": "pill", "name": "회색" },
+        { "id": "dark", "name": "진하게" }
+      ]
+    },
+    {
+      "id": "card",
+      "name": "카드",
+      "attr": "data-card",
+      "options": [
+        { "id": "line", "name": "테두리" },
+        { "id": "gray", "name": "회색" },
+        { "id": "shadow", "name": "그림자" }
+      ]
+    },
+    {
+      "id": "list",
+      "name": "리스트",
+      "attr": "data-list",
+      "options": [
+        { "id": "line", "name": "선" },
+        { "id": "none", "name": "선 없이" },
+        { "id": "box", "name": "따로" }
+      ]
+    }
+  ]
+}

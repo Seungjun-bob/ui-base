@@ -1,0 +1,55 @@
+{
+  "name": "ui-base",
+  "version": "0.1.0",
+  "repo": "https://github.com/Seungjun-bob/ui-base",
+  "home": "https://cdn.jsdelivr.net/gh/Seungjun-bob/ui-base@{version}/dist",
+  "groups": [
+    {
+      "name": "버튼",
+      "parts": ["button", "icon-button"]
+    },
+    {
+      "name": "입력",
+      "parts": ["input", "textarea", "search", "segment", "select", "date-picker", "checkbox", "radio", "switch", "slider", "stepper", "chip"]
+    },
+    {
+      "name": "이동",
+      "parts": ["tabs", "top-bar", "bottom-nav", "header", "sidebar", "breadcrumb", "pagination"]
+    },
+    {
+      "name": "보여 주기",
+      "parts": ["list", "accordion", "card", "table", "badge", "avatar", "swipe-action", "photo", "divider"]
+    },
+    {
+      "name": "띄우기",
+      "parts": ["modal", "bottom-sheet", "action-sheet", "drawer", "dropdown", "popover", "tooltip"]
+    },
+    {
+      "name": "상태와 알림",
+      "parts": ["toast", "notice", "empty-state", "progress", "spinner", "skeleton"]
+    }
+  ],
+  "motions": [
+    {
+      "name": "반응",
+      "use": "누르거나 끝났을 때.",
+      "parts": ["like", "copy", "done", "shake"]
+    },
+    {
+      "name": "글자와 숫자",
+      "use": "제목이나 금액에.",
+      "parts": ["number", "reveal", "type", "rotate", "shimmer", "mark"]
+    },
+    {
+      "name": "화면 전환",
+      "use": "무엇이 어디로 갔는지 보여 줄 때.",
+      "parts": ["stagger", "item", "card", "page"]
+    },
+    {
+      "name": "꾸미기",
+      "use": "드물게 한 번씩.",
+      "parts": ["marquee", "confetti", "tilt", "swipe"]
+    }
+  ],
+  "renamed": {}
+}
