@@ -8,8 +8,8 @@ let S = { ...D.theme.default }; try { S = K.clean(JSON.parse(localStorage.getIte
 const look = () => D.theme.looks.find(l => Object.keys(l.set).every(k => k === 'color' || l.set[k] === S[k]))?.id;
 /* 미리보기에 쓸 느낌. 하나씩 고쳐서 느낌이 풀려도 보던 화면은 그대로 둔다 */
 let scene = 'book'; try { scene = localStorage.getItem(KEY + '.look') || scene } catch { }
-/* 글꼴은 쓸 때 받는다. 다 받으면 자리를 다시 잰다 */
-const got = new Set, font = l => { if (!l || got.has(l)) return; got.add(l); const e = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: l, onload: () => document.fonts.ready.then(() => UI.init($('#main'))) }); document.head.append(e) };
+/* 글꼴은 쓸 때 받는다. 다 받으면 자리를 다시 잰다. <html data-fonts="own"> 이면 그 사이트가 직접 준다 */
+const got = new Set, font = l => { if (!l || got.has(l) || root.dataset.fonts === 'own') return; got.add(l); const e = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: l, onload: () => document.fonts.ready.then(() => UI.init($('#main'))) }); document.head.append(e) };
 const FONTS = CH.find(c => c.id === 'font').options, allFonts = () => FONTS.forEach(o => font(o.link));
 const picks = () => CH.filter(c => c.id !== (on === 'web' ? 'sizeApp' : 'size')), comps = () => K.parts(on);
 
@@ -111,6 +111,9 @@ const spy = () => {
   let i = end ? L.length - 1 : t.findLastIndex(y => y < bar() + 64); if (i < 0) i = 0; i = t.findIndex(y => Math.abs(y - t[i]) < 3); if (L[i]) mark(L[i].id);
 };
 addEventListener('scroll', spy, { passive: true }); new ResizeObserver(pin).observe($('#main'));
+/* 웹 화면은 960px 로 그리고 칸 너비에 맞춰 줄인다. 폰처럼 좁으면 글씨가 안 보이니 줄이지 않고 옆으로 민다 */
+const fit = () => { const w = $('#screens')?.clientWidth || 0; root.style.setProperty('--fit', w < 480 ? .84 : Math.min(1, w / 962)) };
+fit(); new ResizeObserver(() => requestAnimationFrame(fit)).observe($('#main'));
 
 /* 모션: 처음 보일 때 한 번, 누르면 다시 */
 const play = id => { const r = document.getElementById('mo-' + id), f = MO[id]; if (!f || !r) return; f(r); if (id === 'like' && r.firstElementChild.getAttribute('aria-pressed') !== 'true') setTimeout(() => f(r), 260) };
@@ -121,6 +124,7 @@ let bye; const say = t => { const s = $('#say'); s.textContent = t; s.classList.
 const copy = async (t, what, said) => {
   let ok = true; try { await navigator.clipboard.writeText(t) } catch { const a = Object.assign(document.createElement('textarea'), { value: t }); a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove() }
   say(ok ? said || `${what} 복사했습니다` : '복사하지 못했습니다. 브라우저에서 복사를 허용해 주세요');
+  if (ok) dispatchEvent(new Event('copied'));
 };
 /* 폰: 아래 막대에서 하나씩 펼친다 */
 let dockOn = ''; const openDock = k => { dockOn = k; $$('.dock [data-dock]').forEach(x => x.setAttribute('aria-expanded', x.dataset.dock === k)); $$('.pk').forEach(x => x.classList.toggle('on', x.dataset.k === k)) };

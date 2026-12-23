@@ -11,3 +11,13 @@
 - 끝내기 전에 `node tools/build.mjs`와 `python3 test/test.py`를 돌리고, 화면을 눈으로 본다. 웹과 모바일 둘 다.
 - 쓰는 사람에게 바뀐 것이 있으면 `CHANGES.md`에 한 줄 적고 `kit.json`의 판 번호를 올린다.
 - 특정 회사의 화면, 로고, 브랜드 색은 넣지 않는다. 남의 코드를 가져오면 라이선스를 적고, 모르면 안 넣는다.
+
+## 어디에 무엇이 있나
+
+- `parts/` `motions/` `screens/`: 컴포넌트, 모션, 화면 예시. 하나에 파일 하나
+- `theme.json`: 느낌, 색, 글꼴, 모서리. `icons.json`: 아이콘
+- `rules/`: 색, 배치, 문구, AI 티 규칙
+- `kit.json`: 묶음과 순서, 판 번호
+- `site/`: 보는 페이지. 공개 주소는 https://seisalab.com/ui/
+- `test/SCORE.md`: 채점 기준과 점수
+- `node dist/check.mjs 폴더`: 만든 화면에서 새로 지어낸 버튼, 바로 적은 색, 어색한 문구를 줄 번호로 알려 준다
